@@ -1,0 +1,54 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/modelscope/(.*)",
+      "destination": "https://api-inference.modelscope.cn/v1/$1"
+    },
+    {
+      "source": "/api/zhipu/(.*)",
+      "destination": "https://open.bigmodel.cn/api/paas/v4/$1"
+    },
+    {
+      "source": "/api/siliconflow/(.*)",
+      "destination": "https://apis.iflow.cn/v1/$1"
+    },
+    {
+      "source": "/api/qwq/(.*)",
+      "destination": "https://api.suanli.cn/v1/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, PUT, DELETE, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization, X-Requested-With"
+        },
+        {
+          "key": "Access-Control-Max-Age",
+          "value": "86400"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
