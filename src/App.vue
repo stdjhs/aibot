@@ -257,7 +257,13 @@ const sendMessage = async () => {
                 placeholder="输入消息... (Shift+Enter 换行)"
                 :disabled="isLoading"
                 style="min-height: 48px; max-height: 120px;"
-                @input="$event.target.style.height = 'auto'; $event.target.style.height = Math.min($event.target.scrollHeight, 120) + 'px'"
+                @input="(event) => {
+                  const target = event.target as HTMLTextAreaElement;
+                  if (target) {
+                    target.style.height = 'auto';
+                    target.style.height = Math.min(target.scrollHeight, 120) + 'px';
+                  }
+                }"
               ></textarea>
               <button
                 @click="sendMessage"
